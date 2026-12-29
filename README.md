@@ -6,7 +6,7 @@ TVC Raptor is a flight computer for model rockets that steer with thrust vector 
 
 ## Why I built it
 
-<!-- Add one or two sentences here in your own words: what made you want to build this? -->
+I've been interested in model rocketry for quite a while and was initially inspired by BPS space's TVC rockets to work on this problem. After failing miserably multiple times (not even a launch), (truley a dunning kruger curve), I decided to step back, learn more deeply and integrate my knowledge to make this advanced TVC rocket
 
 A TVC rocket needs a fast processor, an IMU, servo outputs, a radio, GPS and parachute outputs all working together. Wiring separate modules together adds weight and loose connections, so this board puts all of it on one 70 x 122 mm PCB that runs from a single 2S battery.
 
