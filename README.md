@@ -42,8 +42,7 @@ A TVC rocket needs a fast processor, an IMU, servo outputs, a radio, GPS and par
 
 ## Bill of materials
 
-These are the main parts, with quantities for one board. The complete list is in **[BOM.csv](BOM.csv)**: 73 different parts, 175 in total, about $119 USD per board at LCSC/JLCPCB prices in December 2026 when buying for two boards. That excludes the PCB, assembly and shipping.
-
+These are the main parts, with quantities for only one board :). The complete list is in **[BOM.csv](BOM.csv)**: 73 different parts, 175 in total, about $119 USD per board at LCSC/JLCPCB prices in December 2026 when buying for two boards.
 | Part | What it does | Ref | Qty | Link |
 |---|---|---|---|---|
 | STM32H753ZIT6 | Main processor | U1 | 1 | [LCSC C730207](https://www.lcsc.com/product-detail/microcontrollers-mcu-mpu-soc_stmicroelectronics-stm32h753zit6_C730207.html) |
