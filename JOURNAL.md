@@ -298,3 +298,35 @@ I finished the firmware for the flight computer, largely using code blocks from 
 
 
 **Total time spent: 4 hours**
+
+# 22nd December I revised the PCB design 
+
+I made significant changes to my PCB by replacing the outof stock lora module, adding a RTK header for future expansion, adding some silkscreen art, a buzzer and two PYRO channels. (white silkscreen for visualisation here actual design uses green silkscreen to minimise cost).
+
+<img width="2560" height="1600" alt="image" src="<img width="702" height="1218" alt="image" src="https://github.com/user-attachments/assets/cfd2463e-fae9-4064-8577-19afff4f8f11" />
+" />
+
+
+**Total time spent: 3 hours**
+
+# 23rd December I finally designed the Avionics Bay
+
+On Fusion 360, I designed a simple avionics bay with a battery holder, Arming Switch and bulkhead. I also modelled the wiring to ensure there were no conflicts. 
+<img width="542" height="1082" alt="image" src="https://github.com/user-attachments/assets/38f8bcb9-86a6-42a4-abe9-a9f8dffe490a" />
+
+
+
+**Total time spent: 2.5 hours**
+
+
+# 23rd December Quick Trade Study
+
+I quickly budgeted costs between JLCPCB assembly and buying the parts myself. It actually revealed that since some of the parts were cheaper on JLC and i optimised for economic assembly, JLCPCB would be the cheaper option. 
+<img width="542" height="1082" alt="image" src="https://github.com/user-attachments/assets/38f8bcb9-86a6-42a4-abe9-a9f8dffe490a" />
+
+
+
+**Total time spent: 2.5 hours**
+
+
+
