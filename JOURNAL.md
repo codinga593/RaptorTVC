@@ -12,6 +12,9 @@ I started this because I was interested in how far an actively controlled rocket
 
 I wanted to know *under what combinations of wind, sensor noise, delay and actuator limits does each controller fail?* I started exploring failure-regime maps and even the maximal closed-loop Lyapunov exponent as a possible way of measuring divergence. I liked the idea of mapping a failure boundary. I still had to find out whether the Lyapunov method would work for this model.
 
+<img width="746" height="337" alt="image" src="https://github.com/user-attachments/assets/6e764f20-5eba-47be-b9b1-e770af511ccb" />
+
+
 **Total time spent: 2 hours**
 
 # July 1: My first Lyapunov calculation needed fixing
@@ -59,14 +62,6 @@ I connected the air-relative velocity to the aerodynamic force calculation, then
 
 **Total time spent: 2 hours**
 
-# August 20: The estimator handover made my PID command jump
-
-Another problem showed up around the 2.49-second estimator handover. The estimated attitude stepped from roughly 1.0636° to 2.1134°, and derivative action turned that change into a much bigger control command: roughly 0.215° to 5.656°. I originally wanted to tune around the behaviour. Looking at the handover showed me that I needed to deal with the discontinuity and the controller's response to it.
-
-I changed the abrupt accelerometer correction into filtered, thrust-dependent weighting. I also replaced the raw derivative of the attitude error with PI plus explicit body-rate damping. The recorded validation no longer showed the same handover spike. That made me pay more attention to what happens when the estimator changes how it uses its measurements.
-
-**Total time spent: 3.4 hours**
-
 # August 20: I built the first trajectory-divergence test
 
 I came back to the failure-boundary idea from June and wrote a Benettin-style two-trajectory workflow. I needed the nominal and perturbed runs to experience identical disturbance forcing; otherwise I'd be measuring differences in the wind as well as differences caused by the dynamics. I also had to handle quaternion sign/norm conventions in the state separation.
@@ -89,17 +84,6 @@ One recorded yaw offset went from about 0.145° to 0.0209°. I was pleased to se
 
 **Total time spent: 3 hours**
 
-# August 23: The physics audit invalidated a lot of my earlier confidence
-
-I found several problems in the physics model today. My deterministic gust pulse was too short for its clock: a 0.1-second pulse driven by a 1-second digital clock could simply be missed. I replaced it with a one-cosine translational gust coupled through the aerodynamic model. This also replaced the arbitrary disturbance-moment injection.
-
-Then the wider audit uncovered an even worse issue: the aerodynamic path was being fed Euler angles where it should have received body velocity. One recorded comparison was about 46.9 m/s for the true velocity versus 2.93 from the wrong signal. I also corrected gravity transformation, wind-frame transformation and the rail constraints, including making sure the rocket didn't re-latch after rail exit. The rail check recorded release around 0.53 s and 1.540 m.
-
-It was frustrating to realise earlier numerical results might have been based on incorrect physics. Anything from before these fixes would need to be rerun before I could rely on it in the paper.
-
-
-**Total time spent: 3.9 hours**
-
 # August 26–27: More gimbal authority actually made things worse
 
 I set up large recoverability sweeps across gust, embedded delay and gimbal limits: the recovered record describes 3,520 cases for a finite-horizon performance measure and 2,420 for RMS error. I had to use normal Simulink mode because the accelerated workflow had produced results I couldn't trust. I also caught an axis-label mistake. The disturbance variable represented peak *gust speed* in m/s, and the label incorrectly described it as an applied moment.
@@ -111,16 +95,6 @@ The counterintuitive result was what stuck with me. At around 50.1 ms delay, the
 
 **Total time spent: 3 hours**
 
-# August 29: The NMPC finally had its own actuator states
-
-I rebuilt the NMPC around six prediction states: pitch error, yaw error, the two corresponding body rates, and two gimbal states. The earlier controller setup didn't represent actuator behaviour as explicitly as I wanted. This version included a roughly 30 ms actuator dynamic model, constraints on gimbal command and rate, and a terminal cost derived from a local discrete model.
-
-The recorded 5° recovery case settled to within 0.5° in about 0.81 s, ending with roughly 0.129° error and no reported non-positive solver statuses. I was happy with that recovery test. I still needed to explore the controller's failure envelope using matched disturbances and measure the computation time before deciding whether the optimisation solver could run on embedded hardware.
-
-
-
-**Total time spent: 2 hours**
-
 # August 29 onward: Ran a larger monte carlo campaign
 
 I set up a 10,000-run Monte Carlo campaign for PID, varying gust speed, embedded delay and gyro-noise covariance across the cases. The run was designed to work in batches and resume if MATLAB stopped halfway through. That mattered because these simulations weren't cheap, and losing a long campaign to one failure would be awful.
@@ -130,14 +104,6 @@ The recovered paper records 10,000 completed cases, with 2,552 exceeding the cho
 <img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/b0fd7bde-d707-4ddc-8f8e-8383a94f62e7" />
 
 **Total time spent: 2 hours**
-
-# September 7: I checked the paper's claims against the work
-
-I spent time cleaning the paper's formatting, including equation overflow in the two-column layout. But the more awkward part was auditing what the draft actually claimed. Some sections and abstract statements were ahead of the evidence: there were still missing comparative results for LQR/NMPC/MLP-tuned NMPC.
-
-I also found discrepancies in the documented gust range and some mismatches quaternion-error convention, so I made a list of the gaps to resolve. I need to be able to reproduce the experiments behind the paper's claims.
-
-**Total time spent: 1.5 hours**
 
 # September 13: I found a 20 ms mistake in the paper
 
@@ -201,16 +167,6 @@ I would end up reconsidering which controller board to build and then drawing a 
 
 
 **Total time spent: 1 hour**
-
-# September 30: I expanded the UKF equations in the paper
-
-I spent more time documenting the actual UKF mathematics. I'd already added the estimator formulation earlier in September, but I still needed a clearer explanation of how the sigma-point prediction and measurement update related to the Simulink implementation.
-
-Writing the equations made me look more closely at how the quaternion is handled, how uncertainty is propagated, and when different sensors should be trusted. I was continuing the estimator documentation I'd started on September 16.
-
-
-**Total time spent: 2 hours**
-
 # October 1: I started reading more seriously about LQR
 
 I began the LQR literature review to understand how to set up a useful classical-control baseline. I needed to understand how previous work defined the linearised plant, chose its states and weights, and described the limits of a fixed-gain solution when the real rocket is nonlinear and changing over time.
@@ -239,7 +195,7 @@ I started setting up the failure-map analysis I'd been working towards with the 
 
 I was only setting up the pipeline at this point. I still needed to keep the four-controller comparison fair: same plant, disturbance seeds, actuator assumptions, metrics and failure criterion. Otherwise, differences in the simulation setup could skew the maps.
 
-
+<img width="1226" height="1444" alt="image" src="https://github.com/user-attachments/assets/32d502eb-1ea8-4ffe-b4ca-990624c4b0e6" />
 **Total time spent: 1 hour**
 
 # October 8: Four separate sweep charts were getting impossible to compare, so I made condensed ones
