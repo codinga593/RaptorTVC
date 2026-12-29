@@ -329,5 +329,14 @@ I quickly budgeted costs between JLCPCB assembly and buying the parts myself. It
 
 **Total time spent: 0.1 hours**
 
+# 30th Complete Vehicle CAD
+
+I finished the complete vehicle CAD, and integrated the gimbal avbay and airframe into one design. 
+
+<img width="154" height="1084" alt="image" src="https://github.com/user-attachments/assets/c310e517-d5c9-4de8-9b31-f0a0436c69a0" />
+
+
+**Total time spent: 0.1 hours**
+
 
 
