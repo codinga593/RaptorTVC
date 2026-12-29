@@ -322,7 +322,8 @@ On Fusion 360, I designed a simple avionics bay with a battery holder, Arming Sw
 # 23rd December Quick Trade Study
 
 I quickly budgeted costs between JLCPCB assembly and buying the parts myself. It actually revealed that since some of the parts were cheaper on JLC and i optimised for economic assembly, JLCPCB would be the cheaper option. 
-<img width="542" height="1082" alt="image" src="https://github.com/user-attachments/assets/38f8bcb9-86a6-42a4-abe9-a9f8dffe490a" />
+<img width="1188" height="814" alt="image" src="https://github.com/user-attachments/assets/4c637ed5-19ad-4d0d-8eed-eadf8524dcb5" />
+
 
 
 
