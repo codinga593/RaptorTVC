@@ -327,7 +327,7 @@ I quickly budgeted costs between JLCPCB assembly and buying the parts myself. It
 
 
 
-**Total time spent: 2.5 hours**
+**Total time spent: 0.1 hours**
 
 
 
