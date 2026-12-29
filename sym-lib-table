@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "Ebyte_E22") (type "KiCad") (uri "${KIPRJMOD}/libs/Ebyte_E22.kicad_sym") (options "") (descr "Ebyte LoRa module"))
+)
