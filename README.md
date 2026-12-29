@@ -42,7 +42,9 @@ A TVC rocket needs a fast processor, an IMU, servo outputs, a radio, GPS and par
 
 ## Bill of materials
 
-These are the main parts, with quantities for only one board :). The complete list is in **[BOM.csv](BOM.csv)**: 73 different parts, 175 in total, about $119 USD per board at LCSC/JLCPCB prices in December 2026 when buying for two boards.
+These are the main parts, with quantities for only one board :). The complete list is in **[BOM.csv](BOM.csv)**: 73 different board parts (175 in total) plus 6 rocket parts. It costs about $298 USD for two assembled boards, and about $530 USD for the whole project, before shipping and tax.
+### Flight computer
+
 | Part | What it does | Ref | Qty | Link |
 |---|---|---|---|---|
 | STM32H753ZIT6 | Main processor | U1 | 1 | [LCSC C730207](https://www.lcsc.com/product-detail/microcontrollers-mcu-mpu-soc_stmicroelectronics-stm32h753zit6_C730207.html) |
@@ -76,12 +78,15 @@ These are the main parts, with quantities for only one board :). The complete li
 | PZ254V-11-10P | ZED-F9P header | J19 | 1 | [LCSC C492409](https://www.lcsc.com/product-detail/pin-headers_xfcn-pz254v-11-10p_C492409.html) |
 | PZ254V-12-40P | Raspberry Pi header | UCM4 | 1 | [LCSC C22465944](https://www.lcsc.com/product-detail/pin-headers_xfcn-pz254v-12-40p_C22465944.html) |
 
-You also need a 2S LiPo battery, high-voltage servos (the servo rail can reach 8.4 V), a passive GPS antenna, a LoRa antenna and an arm switch.
+### Rocket parts
 
-## Status
+| Part | What it does | Connects to | Qty | Total (USD) | Link |
+|---|---|---|---|---|---|
+| KST DS215MG V8.0 | High-voltage servo (6.0–8.4 V) for TVC and fins | S1–S4 | 4 | $139.44 | [Rotor Village](https://rotorvillage.ca/kst-ds215mg-v8-0-digital-metal-gear-micro-servo/) |
+| Ovonic 2S 850 mAh 7.4 V LiPo, XT30 | Main battery (sold as a 2-pack) | J8 | 1 | $30.80 | [Ampow](https://www.ampow.com/products/2-ovonic-2s-lipo-battery-850mah-2s1p-120c-7-4v-lipo-battery-with-xt30-plug-for-100mm-to-140mm-brushless-whoop-drones-tinywhoop) |
+| Molex flexible GNSS antenna (SparkFun GPS-15246) | GPS antenna, U.FL | J17 | 1 | $6.50 | [SparkFun](https://www.sparkfun.com/molex-flexible-gnss-antenna-u-fl-adhesive.html) |
+| LoRa flexible PCB antenna, 860–928 MHz (SparkFun WRL-28767) | LoRa antenna, U.FL | IC2 | 1 | $9.95 | [SparkFun](https://www.sparkfun.com/868-915mhz-ism-lora-compact-flexible-pcb-antenna.html) |
+| Schurter 0033.4501 rotary switch | Arm switch for the parachute outputs | J20 | 1 | $6.50 | [G.A.G.](https://shop.gag.com/product/rotary-switch/) |
+| Black Cat Rocketry phenolic airframe tube | Rocket body tube | – | 1 | $39.06 | [Black Cat Rocketry](https://www.blackcatrocketry.co.uk/products/phenolic-airframe-tube?variant=17621375221811) |
+| **Total** | | | | **$232.25** | |
 
-Revision 6. The PCB design is finished and passes KiCad's design checks, but it has not been built or flight-tested yet.
-
-## Safety
-
-The parachute outputs can fire igniters. Keep the arm switch off until the rocket is on the pad, and test with a bulb or resistor before connecting a real igniter.
